@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסע בזמן — כל הדורות. כל התקופות. סיפור אחד גדול.</title>
+<meta name="description" content="מוזיאון היסטורי אינטראקטיבי בעברית: טסים במנהרת זמן בין כל תקופות ההיסטוריה, מראשית האנושות ועד עידן הבינה המלאכותית.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23d4af37' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='24' fill='none' stroke='%233a7bd5' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--gold:#d4af37;--gold2:#f0d98c;--blue:#3a7bd5;--ink:#05060f;--panel:rgba(13,16,34,.82);--line:rgba(212,175,55,.35);--text:#f5efdd;--muted:#b9b4a3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;overflow-x:hidden;line-height:1.65}
+#tunnel{position:fixed;inset:0;z-index:0}
+#veil{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 30%,rgba(3,4,12,.72) 100%);pointer-events:none}
+header{position:fixed;top:0;right:0;left:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 20px;background:linear-gradient(180deg,rgba(5,6,15,.92),rgba(5,6,15,0))}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.45rem;font-weight:800;color:var(--gold2);letter-spacing:.5px}
+.logo svg{width:38px;height:38px}
+header nav{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;cursor:pointer}
+.btn{background:linear-gradient(135deg,#8a6d1f,var(--gold));color:#171106;border:none;border-radius:999px;padding:13px 30px;font-size:1.08rem;font-weight:800;box-shadow:0 0 26px rgba(212,175,55,.45);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 40px rgba(212,175,55,.7)}
+.btn.ghost{background:rgba(20,26,52,.75);color:var(--text);border:1px solid var(--line);box-shadow:none;font-weight:600;padding:9px 18px;font-size:.95rem}
+.btn.danger{background:linear-gradient(135deg,#7a1f1f,#b03030);color:#fff;box-shadow:none}
+main{position:relative;z-index:5}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 70px}
+.hero h1{font-size:clamp(3.2rem,11vw,7.5rem);font-weight:900;line-height:1.05;background:linear-gradient(180deg,#fff8e1,var(--gold2) 45%,var(--gold) 75%,#8a6d1f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 60px rgba(212,175,55,.25)}
+.slogan{font-size:clamp(1.2rem,3.4vw,1.9rem);color:#eaf2ff;margin:18px 0 8px;font-weight:600}
+.hero p.sub{color:var(--muted);max-width:640px;margin-bottom:34px}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+section.page{max-width:1080px;margin:0 auto;padding:110px 18px 90px}
+.era-head{text-align:center;margin-bottom:34px}
+.era-num{color:var(--gold2);font-weight:700;letter-spacing:1px}
+.era-head h2{font-size:clamp(2rem,6vw,3.6rem);font-weight:900;line-height:1.15;margin:8px 0}
+.years{font-size:1.15rem;color:#cfe2ff}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:.88rem;color:var(--gold2);margin-top:10px;background:rgba(20,26,52,.6)}
+.scene{position:relative;border:1px solid var(--line);border-radius:26px;min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:30px}
+.scene .motif{font-size:clamp(6rem,20vw,11rem);filter:drop-shadow(0 0 44px rgba(255,255,255,.35));animation:float 5s ease-in-out infinite}
+.scene .cap{position:absolute;bottom:12px;inset-inline-start:16px;font-size:.82rem;color:rgba(255,255,255,.75)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.card{background:var(--panel);border:1px solid rgba(212,175,55,.22);border-radius:22px;padding:26px;margin-bottom:22px;backdrop-filter:blur(8px)}
+.card h3{color:var(--gold2);font-size:1.35rem;margin-bottom:14px}
+.story{font-size:1.18rem;line-height:1.9}
+.timeline{position:relative;padding-inline-start:26px}
+.timeline:before{content:"";position:absolute;inset-inline-start:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold),var(--blue))}
+.tl-item{position:relative;padding-bottom:20px}
+.tl-item:before{content:"";position:absolute;inset-inline-start:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.tl-item .y{color:#9fc3ff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.mini{background:rgba(24,30,58,.75);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px}
+.mini b{color:#fff}
+.mini p{color:var(--muted);font-size:.95rem;margin-top:5px}
+.tags{display:flex;gap:9px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:999px;padding:5px 16px;background:rgba(212,175,55,.1)}
+.mapbox{position:relative;height:320px;border-radius:18px;background:radial-gradient(circle at 50% 40%,rgba(58,123,213,.28),rgba(8,12,30,.9) 75%);border:1px solid rgba(120,170,255,.3);overflow:hidden}
+.mapbox .dot{position:absolute;transform:translate(50%,-50%);text-align:center}
+.mapbox .dot i{display:block;width:13px;height:13px;margin:0 auto;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.mapbox .dot span{font-size:.82rem;color:#eaf2ff;text-shadow:0 1px 6px #000;white-space:nowrap}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gitem{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(24,30,58,.7)}
+.gitem .art{height:170px;display:flex;align-items:center;justify-content:center;font-size:4.6rem}
+.gitem img,.gitem video{width:100%;height:190px;object-fit:cover;display:block}
+.gitem figcaption{padding:10px 14px;font-size:.87rem;color:var(--muted)}
+.sources{color:var(--muted);font-size:.93rem}
+.sources li{margin-inline-start:20px}
+.gate{text-align:center;padding:44px 20px}
+.gate .ring{width:150px;height:150px;margin:0 auto 22px;border-radius:50%;border:5px solid var(--gold);box-shadow:0 0 50px rgba(212,175,55,.65),inset 0 0 50px rgba(58,123,213,.6);display:flex;align-items:center;justify-content:center;font-size:3.4rem;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.navrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+.maplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.maplist button{text-align:right;background:var(--panel);border:1px solid rgba(212,175,55,.25);color:var(--text);border-radius:18px;padding:18px;font-size:1rem;transition:border-color .2s,transform .2s}
+.maplist button:hover{border-color:var(--gold);transform:translateY(-3px)}
+.maplist .n{color:var(--gold2);font-weight:800}
+.maplist .y{color:var(--muted);font-size:.88rem}
+#flight{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(2,3,10,.35)}
+#flight.on{display:flex}
+#flight .box{padding:20px;pointer-events:none}
+#flight .to{color:#cfe2ff;font-size:1.1rem;letter-spacing:2px}
+#flight h2{font-size:clamp(2rem,7vw,4.2rem);font-weight:900;color:#fff;text-shadow:0 0 44px rgba(212,175,55,.8);margin:10px 0}
+#flight .yrs{color:var(--gold2);font-size:1.25rem}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;background:rgba(2,3,10,.78);overflow-y:auto;padding:26px 14px}
+.modal.on{display:flex}
+.sheet{background:#0d1022;border:1px solid var(--line);border-radius:24px;max-width:860px;width:100%;padding:28px}
+.sheet h2{color:var(--gold2);margin-bottom:16px}
+label{display:block;margin:14px 0 5px;font-weight:700;color:#e8e2cd}
+input,textarea,select{width:100%;background:#141936;border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;padding:11px 14px;font-family:inherit;font-size:1rem}
+textarea{min-height:76px;resize:vertical}
+.hint{color:var(--muted);font-size:.85rem;margin-top:4px}
+.err{color:#ff9a9a;margin-top:12px;min-height:1.4em}
+.okmsg{color:#9fe8b0;margin-top:12px}
+.admin-era{display:flex;align-items:center;gap:10px;background:rgba(24,30,58,.75);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 16px;margin-bottom:10px;flex-wrap:wrap}
+.admin-era b{flex:1;min-width:160px}
+.small{padding:7px 14px!important;font-size:.9rem!important}
+footer{position:relative;z-index:5;text-align:center;color:var(--muted);padding:36px 18px 50px;font-size:.92rem}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.scene .motif,.gate .ring{animation:none}html{scroll-behavior:auto}}
+@media(max-width:640px){.card{padding:20px}.btn{padding:12px 24px}header{padding:10px 14px}.logo{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<canvas id="tunnel"></canvas><div id="veil"></div>
+<header>
+  <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="7"/><circle cx="50" cy="50" r="25" fill="none" stroke="#3a7bd5" stroke-width="6"/><circle cx="50" cy="50" r="7" fill="#fff"/></svg>מסע בזמן</div>
+  <nav>
+    <button class="btn ghost" onclick="goHome()">🏠 פתיחה</button>
+    <button class="btn ghost" onclick="showMap()">🗺️ מפת המסע</button>
+    <button class="btn ghost" onclick="openAdmin()">🔐 ניהול</button>
+  </nav>
+</header>
+<main id="app"><div class="hero"><h1>מסע בזמן</h1><div class="slogan">כל הדורות. כל התקופות. סיפור אחד גדול.</div><p class="sub">טוענים את מנהרת הזמן…</p></div></main>
+<footer>© <span id="yr"></span> מסע בזמן — אפליקציה עצמאית. כל הזכויות שמורות.<br>השחזורים באתר הם דיגיטליים ואינם צילומים היסטוריים.</footer>
+
+<div id="flight"><div class="box"><div class="to">✨ טסים במנהרת הזמן אל</div><h2 id="flightTitle"></h2><div class="yrs" id="flightYears"></div></div></div>
+
+<div class="modal" id="adminModal"><div class="sheet" id="adminSheet"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+let ERAS=[],current=-1,adminToken=sessionStorage.getItem('mz_admin')||'';
+const MOTIFS={cave:'🪨',pyramid:'🔺',ziggurat:'🏛️',tent:'⛺',river:'🌊',mountain:'⛰️',hill:'🌄',crown:'👑',temple:'🕍',ruin:'🏚️',column:'🏛️',menorah:'🕎',arch:'🏟️',scroll:'📜',book:'📚',castle:'🏰',globe:'🌍',dome:'🕌',factory:'🏭',trench:'🪖',flame:'🕯️',flag:'🇮🇱',rocket:'🚀',chip:'💾',phone:'📱',brain:'🧠',star:'✨'};
+const motifIcon=m=>MOTIFS[m]||'✨';
+
+/* ===== מנהרת זמן: Three.js עם fallback לקנבס דו־ממדי ===== */
+const tunnel={speed:1,targetSpeed:1,color:new THREE.Color('#d4af37'),targetColor:null};
+if(window.THREE){
+  tunnel.targetColor=new THREE.Color('#d4af37');
+  const canvas=$('#tunnel');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x05060f,0.028);
+  const camera=new THREE.PerspectiveCamera(72,1,0.1,120);camera.position.z=8;
+  const rings=[];
+  for(let i=0;i<46;i++){
+    const mat=new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:0.55,side:THREE.DoubleSide});
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(4.6,0.035,8,72),mat);
+    ring.position.z=-i*2.1;scene.add(ring);rings.push(ring);
+  }
+  const pGeo=new THREE.BufferGeometry();const N=900;const pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,r=1+Math.random()*4.4;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=Math.sin(a)*r;pos[i*3+2]=-Math.random()*95;}
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pMat=new THREE.PointsMaterial({color:0xffffff,size:0.07,transparent:true,opacity:0.9});
+  const points=new THREE.Points(pGeo,pMat);scene.add(points);
+  // שבילי אור
+  const lines=[];
+  for(let i=0;i<26;i++){
+    const a=(i/26)*Math.PI*2,r=4.3;
+    const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r,6),new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r,-95)]);
+    const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x3a7bd5,transparent:true,opacity:0.28}));
+    scene.add(l);lines.push(l);
+  }
+  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+  addEventListener('resize',resize);resize();
+  let last=performance.now();
+  (function animate(t){
+    requestAnimationFrame(animate);
+    const dt=Math.min(0.05,(t-last)/1000);last=t;
+    tunnel.speed+=(tunnel.targetSpeed-tunnel.speed)*Math.min(1,dt*2.2);
+    tunnel.color.lerp(tunnel.targetColor,Math.min(1,dt*1.6));
+    const dz=(reduced?0.25:1.15)*tunnel.speed*dt*7;
+    rings.forEach((r,i)=>{r.position.z+=dz;r.rotation.z+=dt*0.12*(i%2?1:-1);r.material.color.copy(tunnel.color);if(r.position.z>9)r.position.z-=46*2.1;});
+    const arr=pGeo.attributes.position.array;
+    for(let i=0;i<N;i++){arr[i*3+2]+=dz*1.5;if(arr[i*3+2]>9)arr[i*3+2]-=95;}
+    pGeo.attributes.position.needsUpdate=true;
+    pMat.color.copy(tunnel.color).lerp(new THREE.Color('#ffffff'),0.55);
+    lines.forEach(l=>l.material.color.copy(tunnel.color));
+    camera.position.x=Math.sin(t*0.00022)*0.35;camera.position.y=Math.cos(t*0.00018)*0.25;
+    camera.lookAt(0,0,-20);
+    renderer.render(scene,camera);
+  })(last);
+}else{
+  // fallback דו־ממדי: טבעות מתרחבות וחלקיקים
+  const canvas=$('#tunnel'),ctx=canvas.getContext('2d');let color='#d4af37';
+  tunnel.setColorFallback=c=>color=c;
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+  addEventListener('resize',resize);resize();
+  const stars=Array.from({length:220},()=>({a:Math.random()*Math.PI*2,r:Math.random()}));
+  let last=performance.now();
+  (function draw(t){
+    requestAnimationFrame(draw);
+    const dt=Math.min(0.05,(t-last)/1000);last=t;
+    tunnel.speed+=(tunnel.targetSpeed-tunnel.speed)*Math.min(1,dt*2.2);
+    ctx.fillStyle='#05060f';ctx.fillRect(0,0,canvas.width,canvas.height);
+    const cx=canvas.width/2,cy=canvas.height/2,maxR=Math.hypot(cx,cy);
+    for(let i=0;i<26;i++){
+      const p=((t*0.00006*tunnel.speed)+i/26)%1;
+      ctx.beginPath();ctx.arc(cx,cy,Math.pow(p,2.2)*maxR,0,Math.PI*2);
+      ctx.strokeStyle=color;ctx.globalAlpha=0.12+p*0.5;ctx.lineWidth=2;ctx.stroke();
+    }
+    ctx.globalAlpha=1;ctx.fillStyle='#fff';
+    stars.forEach(s=>{s.r+=dt*0.05*tunnel.speed;if(s.r>1)s.r=0;const r=Math.pow(s.r,2)*maxR;ctx.fillRect(cx+Math.cos(s.a)*r,cy+Math.sin(s.a)*r,2,2);});
+  })(last);
+}
+function setTunnelColor(hex){
+  if(window.THREE&&tunnel.targetColor)tunnel.targetColor.set(hex||'#d4af37');
+  if(tunnel.setColorFallback)tunnel.setColorFallback(hex||'#d4af37');
+}
+
+/* ===== טיסה בין תקופות: שעון קיר + timeout קשיח, תמיד נוחתת ===== */
+let flying=false;
+function flyTo(index){
+  if(flying||!ERAS[index])return;
+  flying=true;
+  const era=ERAS[index];
+  setTunnelColor(era.color);
+  $('#flightTitle').textContent=era.title;
+  $('#flightYears').textContent=era.years||'';
+  $('#flight').classList.add('on');
+  tunnel.targetSpeed=reduced?1.4:9;
+  const DURATION=reduced?700:3600;
+  const start=Date.now();
+  let landed=false;
+  const land=()=>{
+    if(landed)return;landed=true;
+    clearInterval(iv);clearTimeout(hard);
+    tunnel.targetSpeed=1;
+    $('#flight').classList.remove('on');
+    flying=false;
+    renderEra(index);
+    scrollTo({top:0,behavior:'instant'});
+  };
+  const iv=setInterval(()=>{if(Date.now()-start>=DURATION)land();},80);
+  const hard=setTimeout(land,DURATION+900);
+}
+
+/* ===== תצוגות ===== */
+function goHome(){current=-1;setTunnelColor('#d4af37');renderHome();scrollTo({top:0});}
+function renderHome(){
+  $('#app').innerHTML=`<div class="hero">
+    <h1>מסע בזמן</h1>
+    <div class="slogan">כל הדורות. כל התקופות. סיפור אחד גדול.</div>
+    <p class="sub">מוזיאון היסטורי אינטראקטיבי: טסים במנהרת זמן תלת־ממדית בין ${ERAS.length} תקופות — מראשית האנושות, דרך מצרים, האבות, בתי המקדש והתלמוד, ועד הקמת מדינת ישראל ועידן הבינה המלאכותית.</p>
+    <div class="row"><button class="btn" onclick="flyTo(0)">⏳ התחילו את המסע</button>
+    <button class="btn ghost" onclick="showMap()">🗺️ מפת המסע</button></div>
+  </div>`;
+}
+function showMap(){
+  setTunnelColor('#3a7bd5');
+  $('#app').innerHTML=`<section class="page"><div class="era-head"><div class="era-num">מפת המסע</div>
+  <h2>כל התקופות</h2><div class="years">בחרו תקופה — והמנהרה תטיס אתכם אליה</div></div>
+  <div class="maplist">${ERAS.map((e,i)=>`<button onclick="flyTo(${i})"><span class="n">${i+1}.</span> ${motifIcon(e.motif)} <b>${esc(e.title)}</b><br><span class="y">${esc(e.years)}</span></button>`).join('')}</div>
+  <div class="navrow" style="margin-top:26px"><button class="btn ghost" onclick="goHome()">🏠 חזרה לפתיחה</button></div></section>`;
+  scrollTo({top:0});
+}
+function mapBox(places){
+  if(!places||!places.length)return '<p class="sources">אין מקומות במפה לתקופה זו.</p>';
+  const lats=places.map(p=>p.lat),lons=places.map(p=>p.lon);
+  const minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
+  const px=(v,min,max)=>max===min?50:12+((v-min)/(max-min))*76;
+  return `<div class="mapbox">${places.map(p=>`<div class="dot" style="right:${px(p.lon,minLon,maxLon)}%;top:${100-px(p.lat,minLat,maxLat)}%"><i></i><span>${esc(p.name)}</span></div>`).join('')}</div>
+  <p class="hint">מפה סכמטית של מקומות מרכזיים בתקופה — לא בקנה מידה.</p>`;
+}
+function gallery(e){
+  const items=[];
+  (e.media||[]).forEach(m=>{
+    items.push(m.type==='video'
+      ?`<figure class="gitem"><video src="${esc(m.url)}" controls preload="metadata"></video><figcaption>${esc(m.caption||'סרטון')}</figcaption></figure>`
+      :`<figure class="gitem"><img src="${esc(m.url)}" alt="${esc(m.caption||e.title)}" loading="lazy"><figcaption>${esc(m.caption||'תמונה')}</figcaption></figure>`);
+  });
+  const scenes=[['העולם של '+e.title,'שחזור דיגיטלי'],['אווירת התקופה','שחזור דיגיטלי'],['מקומות מרכזיים','שחזור דיגיטלי']];
+  scenes.forEach(([t],i)=>{
+    items.push(`<figure class="gitem"><div class="art" style="background:radial-gradient(circle at ${30+i*22}% 35%, ${esc(e.color)}55, #0a0e24 75%)">${motifIcon(e.motif)}</div><figcaption>${esc(t)} — שחזור דיגיטלי, אינו צילום היסטורי</figcaption></figure>`);
+  });
+  return `<div class="gallery">${items.join('')}</div>`;
+}
+function renderEra(i){
+  current=i;const e=ERAS[i];setTunnelColor(e.color);
+  const next=ERAS[i+1],prev=ERAS[i-1];
+  $('#app').innerHTML=`<section class="page">
+    <div class="era-head"><div class="era-num">תקופה ${i+1} מתוך ${ERAS.length}</div>
+    <h2>${esc(e.title)}</h2><div class="years">${esc(e.years)}</div>
+    <span class="chip">סוג התוכן: ${esc(e.kind)}</span></div>
+    <div class="scene" style="background:radial-gradient(circle at 50% 38%, ${esc(e.color)}66, #070a1c 78%)">
+      <div class="motif">${motifIcon(e.motif)}</div><div class="cap">סצנת פתיחה — שחזור דיגיטלי</div></div>
+    <div class="card"><h3>📖 הסיפור</h3><p class="story">${esc(e.story)}</p>
+      <div id="discover" class="hidden" style="margin-top:16px"><p class="story">${esc(e.discover)}</p></div>
+      ${e.discover?`<button class="btn ghost" style="margin-top:16px" onclick="document.getElementById('discover').classList.toggle('hidden');this.textContent=this.textContent.includes('גלה')?'סגור':'🔍 גלה עוד'">🔍 גלה עוד</button>`:''}
+    </div>
+    <div class="card"><h3>🕰️ ציר זמן — אירועים מרכזיים</h3><div class="timeline">
+      ${(e.events||[]).map(ev=>`<div class="tl-item"><span class="y">${esc(ev.year)}</span><br><b>${esc(ev.title)}</b><p style="color:var(--muted)">${esc(ev.desc)}</p></div>`).join('')||'<p>אין אירועים עדיין.</p>'}
+    </div></div>
+    <div class="card"><h3>👤 דמויות חשובות</h3><div class="grid">
+      ${(e.figures||[]).map(f=>`<div class="mini"><b>${esc(f.name)}</b><p>${esc(f.desc)}</p></div>`).join('')||'<p>אין דמויות עדיין.</p>'}
+    </div></div>
+    <div class="card"><h3>🏛️ ממלכות, אימפריות ותרבויות</h3><div class="tags">
+      ${(e.cultures||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join('')||'<p>—</p>'}
+    </div></div>
+    <div class="card"><h3>⚔️ מלחמות ואירועים משמעותיים</h3><div class="grid">
+      ${(e.wars||[]).map(w=>`<div class="mini"><b>${esc(w.title)}</b><p>${esc(w.desc)}</p></div>`).join('')||'<p>אין מלחמות רשומות.</p>'}
+    </div></div>
+    <div class="card"><h3>🗺️ מפה היסטורית</h3>${mapBox(e.places)}</div>
+    <div class="card"><h3>🖼️ גלריית תמונות ושחזורים</h3>${gallery(e)}</div>
+    <div class="card"><h3>📚 מקורות</h3><ul class="sources">
+      ${(e.sources||[]).map(s=>`<li>${esc(s)}</li>`).join('')||'<li>—</li>'}
+    </ul><p class="hint" style="margin-top:10px">מבחינים בין מסורת דתית, עובדה היסטורית והשערת מחקר — ראו סימון סוג התוכן בראש התקופה.</p></div>
+    ${next?`<div class="card gate"><div class="ring">🌀</div>
+      <h3 style="font-size:1.6rem">שער הזמן</h3>
+      <p style="color:var(--muted);margin-bottom:20px">התקופה הבאה: <b style="color:#fff">${esc(next.title)}</b> · ${esc(next.years)}</p>
+      <button class="btn" onclick="flyTo(${i+1})">המשך במסע בזמן ⏩</button></div>`
+    :`<div class="card gate"><div class="ring">🌅</div><h3 style="font-size:1.6rem">סוף המסע — לעת עתה</h3>
+      <p style="color:var(--muted);margin-bottom:20px">הגעתם להווה. ההיסטוריה ממשיכה להיכתב.</p>
+      <button class="btn" onclick="flyTo(0)">⏳ להתחיל מחדש</button></div>`}
+    <div class="navrow">
+      ${prev?`<button class="btn ghost" onclick="flyTo(${i-1})">⏪ ${esc(prev.title)}</button>`:'<span></span>'}
+      <button class="btn ghost" onclick="showMap()">🗺️ מפת המסע</button>
+    </div>
+  </section>`;
+}
+
+/* ===== ניהול ===== */
+async function api(path,opts={}){
+  const r=await fetch(path,{headers:{'Content-Type':'application/json',...(adminToken?{'X-Admin-Token':adminToken}:{})},...opts});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||('שגיאה '+r.status));
+  return data;
+}
+function closeAdmin(){$('#adminModal').classList.remove('on');}
+$('#adminModal').addEventListener('click',e=>{if(e.target.id==='adminModal')closeAdmin();});
+async function openAdmin(){
+  $('#adminModal').classList.add('on');
+  const sheet=$('#adminSheet');
+  if(adminToken){renderAdminList();return;}
+  sheet.innerHTML='<h2>🔐 ניהול</h2><p>טוען…</p>';
+  try{
+    const st=await api('/api/admin/status');
+    if(!st.hasPassword){
+      sheet.innerHTML=`<h2>🔐 קביעת סיסמת מנהל</h2>
+      <p>זו הכניסה הראשונה לניהול. קבעו סיסמה — היא תגן על עריכת התקופות. שמרו אותה היטב, אי אפשר לשחזר אותה מהאתר.</p>
+      <label>סיסמה חדשה (לפחות 6 תווים)</label><input type="password" id="admPass" autocomplete="new-password">
+      <label>אישור סיסמה</label><input type="password" id="admPass2" autocomplete="new-password">
+      <div class="err" id="admErr"></div>
+      <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="setupAdmin()">קבע סיסמה ופתח ניהול</button>
+      <button class="btn ghost" onclick="closeAdmin()">סגור</button></div>`;
+    }else{
+      sheet.innerHTML=`<h2>🔐 גישה למנהל המוזיאון בלבד</h2>
+      <p>הזינו את סיסמת המנהל כדי לערוך תקופות, אירועים, דמויות ומקורות.</p>
+      <label>סיסמה</label><input type="password" id="admPass" autocomplete="current-password">
+      <div class="err" id="admErr"></div>
+      <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="unlockAdmin()">פתח ניהול</button>
+      <button class="btn ghost" onclick="closeAdmin()">סגור</button></div>`;
+    }
+    const inp=$('#admPass');if(inp){inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter')(st.hasPassword?unlockAdmin:setupAdmin)();});}
+  }catch(e){sheet.innerHTML='<h2>🔐 ניהול</h2><div class="err">'+esc(e.message)+'</div>';}
+}
+async function setupAdmin(){
+  const p=$('#admPass').value,p2=$('#admPass2').value;
+  if(p.length<6){$('#admErr').textContent='הסיסמה חייבת להיות לפחות 6 תווים';return;}
+  if(p!==p2){$('#admErr').textContent='הסיסמאות אינן תואמות';return;}
+  try{const d=await api('/api/admin/setup',{method:'POST',body:JSON.stringify({password:p})});
+    adminToken=d.token;sessionStorage.setItem('mz_admin',adminToken);renderAdminList();
+  }catch(e){$('#admErr').textContent=e.message;}
+}
+async function unlockAdmin(){
+  try{const d=await api('/api/admin/unlock',{method:'POST',body:JSON.stringify({password:$('#admPass').value})});
+    adminToken=d.token;sessionStorage.setItem('mz_admin',adminToken);renderAdminList();
+  }catch(e){$('#admErr').textContent=e.message;}
+}
+function lockAdmin(){adminToken='';sessionStorage.removeItem('mz_admin');closeAdmin();}
+function renderAdminList(msg){
+  $('#adminSheet').innerHTML=`<h2>🔐 ניהול המוזיאון</h2>
+  ${msg?`<div class="okmsg">${esc(msg)}</div>`:''}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+    <button class="btn small" onclick="editEra(-1)">➕ הוספת תקופה</button>
+    <button class="btn ghost small" onclick="changePasswordForm()">🔑 החלפת סיסמה</button>
+    <button class="btn ghost small" onclick="lockAdmin()">🔒 נעילת ניהול</button>
+    <button class="btn ghost small" onclick="closeAdmin()">סגור</button>
+  </div>
+  ${ERAS.map((e,i)=>`<div class="admin-era"><b>${i+1}. ${motifIcon(e.motif)} ${esc(e.title)}</b>
+    <button class="btn ghost small" onclick="moveEra(${i},-1)" ${i===0?'disabled':''}>⬆️</button>
+    <button class="btn ghost small" onclick="moveEra(${i},1)" ${i===ERAS.length-1?'disabled':''}>⬇️</button>
+    <button class="btn ghost small" onclick="editEra(${i})">✏️ עריכה</button>
+    <button class="btn danger small" onclick="deleteEra(${i})">🗑️ מחיקה</button></div>`).join('')}`;
+}
+async function moveEra(i,dir){
+  const ids=ERAS.map(e=>e.id);const j=i+dir;
+  if(j<0||j>=ids.length)return;
+  [ids[i],ids[j]]=[ids[j],ids[i]];
+  try{const d=await api('/api/admin/reorder',{method:'POST',body:JSON.stringify({ids})});
+    ERAS=d.eras;renderAdminList('הסדר עודכן ✓');refreshCurrent();
+  }catch(e){alert(e.message);}
+}
+async function deleteEra(i){
+  if(!confirm('למחוק את התקופה ״'+ERAS[i].title+'״? אי אפשר לשחזר.'))return;
+  try{const d=await api('/api/admin/eras/'+encodeURIComponent(ERAS[i].id),{method:'DELETE'});
+    ERAS=d.eras;renderAdminList('התקופה נמחקה ✓');refreshCurrent();
+  }catch(e){alert(e.message);}
+}
+function refreshCurrent(){if(current>=0&&ERAS[current])renderEra(current);}
+function lines(arr,fn){return (arr||[]).map(fn).join('\n');}
+function editEra(i){
+  const e=i>=0?ERAS[i]:{title:'',years:'',kind:'היסטוריה',color:'#d4af37',motif:'star',story:'',discover:'',cultures:[],sources:[],events:[],figures:[],wars:[],places:[],media:[]};
+  $('#adminSheet').innerHTML=`<h2>${i>=0?'✏️ עריכת תקופה':'➕ תקופה חדשה'}</h2>
+  <label>שם התקופה</label><input id="f_title" value="${esc(e.title)}">
+  <label>טווח שנים</label><input id="f_years" value="${esc(e.years)}">
+  <label>סוג תוכן (היסטוריה / מסורת / מחקר…)</label><input id="f_kind" value="${esc(e.kind)}">
+  <label>צבע המנהרה</label><input id="f_color" type="color" value="${esc(e.color||'#d4af37')}" style="height:48px">
+  <label>סמל (motif)</label><input id="f_motif" value="${esc(e.motif)}"><div class="hint">אפשרויות: ${Object.keys(MOTIFS).join(', ')}</div>
+  <label>סיפור קצר</label><textarea id="f_story">${esc(e.story)}</textarea>
+  <label>גלה עוד (מידע מורחב)</label><textarea id="f_discover">${esc(e.discover)}</textarea>
+  <label>אירועים — שורה לכל אירוע: שנה | כותרת | תיאור</label><textarea id="f_events">${esc(lines(e.events,ev=>[ev.year,ev.title,ev.desc].join(' | ')))}</textarea>
+  <label>דמויות — שורה לכל דמות: שם | תיאור</label><textarea id="f_figures">${esc(lines(e.figures,f=>[f.name,f.desc].join(' | ')))}</textarea>
+  <label>ממלכות ותרבויות — שורה לכל אחת</label><textarea id="f_cultures">${esc(lines(e.cultures,c=>c))}</textarea>
+  <label>מלחמות — שורה לכל אחת: כותרת | תיאור</label><textarea id="f_wars">${esc(lines(e.wars,w=>[w.title,w.desc].join(' | ')))}</textarea>
+  <label>מקומות למפה — שורה לכל מקום: שם | קו רוחב | קו אורך</label><textarea id="f_places">${esc(lines(e.places,p=>[p.name,p.lat,p.lon].join(' | ')))}</textarea>
+  <label>תמונות וסרטונים — שורה לכל אחד: image/video | כתובת | כיתוב</label><textarea id="f_media">${esc(lines(e.media,m=>[m.type,m.url,m.caption].join(' | ')))}</textarea>
+  <label>מקורות — שורה לכל מקור</label><textarea id="f_sources">${esc(lines(e.sources,s=>s))}</textarea>
+  <div class="err" id="admErr"></div>
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+    <button class="btn" onclick="saveEra(${i})">💾 שמירה</button>
+    <button class="btn ghost" onclick="renderAdminList()">חזרה לרשימה</button>
+  </div>`;
+  $('#adminModal').scrollTop=0;
+}
+function parseLines(id,fn){return $('#'+id).value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>fn(s.split('|').map(x=>x.trim()))).filter(Boolean);}
+async function saveEra(i){
+  const era={
+    title:$('#f_title').value.trim(),years:$('#f_years').value.trim(),kind:$('#f_kind').value.trim(),
+    color:$('#f_color').value,motif:$('#f_motif').value.trim()||'star',
+    story:$('#f_story').value.trim(),discover:$('#f_discover').value.trim(),
+    events:parseLines('f_events',p=>p[1]?{year:p[0]||'',title:p[1],desc:p[2]||''}:null),
+    figures:parseLines('f_figures',p=>p[0]?{name:p[0],desc:p[1]||''}:null),
+    cultures:parseLines('f_cultures',p=>p[0]||null),
+    wars:parseLines('f_wars',p=>p[0]?{title:p[0],desc:p[1]||''}:null),
+    places:parseLines('f_places',p=>p[0]?{name:p[0],lat:Number(p[1])||0,lon:Number(p[2])||0}:null),
+    media:parseLines('f_media',p=>p[1]?{type:p[0]==='video'?'video':'image',url:p[1],caption:p[2]||''}:null),
+    sources:parseLines('f_sources',p=>p[0]||null),
+  };
+  if(!era.title){$('#admErr').textContent='חסר שם תקופה';return;}
+  try{
+    const d=i>=0
+      ?await api('/api/admin/eras/'+encodeURIComponent(ERAS[i].id),{method:'PUT',body:JSON.stringify(era)})
+      :await api('/api/admin/eras',{method:'POST',body:JSON.stringify(era)});
+    ERAS=d.eras;renderAdminList('נשמר ✓ השינוי מופיע לכל המבקרים');refreshCurrent();
+  }catch(e){$('#admErr').textContent=e.message;}
+}
+function changePasswordForm(){
+  $('#adminSheet').innerHTML=`<h2>🔑 החלפת סיסמת מנהל</h2>
+  <label>סיסמה נוכחית</label><input type="password" id="cp_cur" autocomplete="current-password">
+  <label>סיסמה חדשה (לפחות 6 תווים)</label><input type="password" id="cp_new" autocomplete="new-password">
+  <div class="err" id="admErr"></div>
+  <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="changePassword()">החלף סיסמה</button>
+  <button class="btn ghost" onclick="renderAdminList()">חזרה</button></div>`;
+}
+async function changePassword(){
+  try{await api('/api/admin/password',{method:'POST',body:JSON.stringify({current:$('#cp_cur').value,next:$('#cp_new').value})});
+    renderAdminList('הסיסמה הוחלפה ✓');
+  }catch(e){$('#admErr').textContent=e.message;}
+}
+
+/* ===== טעינה ===== */
+(async()=>{
+  try{
+    const d=await api('/api/eras');
+    ERAS=d.eras||[];
+    renderHome();
+  }catch(e){
+    $('#app').innerHTML='<div class="hero"><h1>מסע בזמן</h1><p class="sub">לא הצלחנו לטעון את התקופות. נסו לרענן את הדף.</p></div>';
+  }
+})();
+</script>
+</body>
+</html>
