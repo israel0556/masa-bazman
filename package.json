@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2","pg":"^8.13.1"},"description":"מסע בזמן — מוזיאון היסטורי אינטראקטיבי בעברית, מנהרת זמן תלת־ממדית בין כל תקופות ההיסטוריה","engines":{"node":">=22.5.0"},"main":"server.js","name":"masa-bazman","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
